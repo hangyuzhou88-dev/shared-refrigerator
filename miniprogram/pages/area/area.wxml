@@ -1,0 +1,40 @@
+<view class="page area-page">
+  <view class="area-card card">
+    <text class="area-title">冷鲜区当前空位：<text>5</text></text>
+    <view class="locker-grid">
+      <button
+        wx:for="{{freshLockers}}"
+        wx:key="id"
+        class="locker {{item.status}} {{selectedLocker === item.id ? 'selected' : ''}}"
+        data-id="{{item.id}}"
+        data-status="{{item.status}}"
+        bindtap="selectLocker"
+      >
+        <text>{{item.id}}</text>
+        <text>{{item.status === 'used' ? '使用中' : item.status === 'disabled' ? '不可用' : '可用'}}</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="area-card card">
+    <text class="area-title">冷冻区当前空位：<text>1</text></text>
+    <view class="locker-grid frozen">
+      <button
+        wx:for="{{frozenLockers}}"
+        wx:key="id"
+        class="locker {{item.status}} {{selectedLocker === item.id ? 'selected' : ''}}"
+        data-id="{{item.id}}"
+        data-status="{{item.status}}"
+        bindtap="selectLocker"
+      >
+        <text>{{item.id}}</text>
+        <text>{{item.status === 'used' ? '使用中' : '可用'}}</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="selected-dock">
+    <text>{{selectedLocker ? '您已选择冰柜区' + selectedLocker + '柜' : '请选择可用柜门'}}</text>
+    <button class="primary" disabled="{{!selectedLocker}}" bindtap="confirm">确定</button>
+  </view>
+</view>

@@ -1,0 +1,18 @@
+<view class="page recharge-page">
+  <view class="form-list card">
+    <view class="row">
+      <text>余额</text>
+      <text class="value">{{balance}} 元</text>
+    </view>
+    <view class="row">
+      <text>充值金额</text>
+      <input value="{{amount}}" bindinput="onAmountInput" placeholder="请输入充值金额" type="digit" />
+    </view>
+  </view>
+
+  <view class="amount-grid">
+    <button wx:for="{{amounts}}" wx:key="item" class="{{amount === item ? 'active' : ''}}" data-amount="{{item}}" bindtap="selectAmount">{{item}}元</button>
+  </view>
+
+  <button class="primary submit" bindtap="submit">下一步</button>
+</view>

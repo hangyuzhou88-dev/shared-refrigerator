@@ -1,0 +1,109 @@
+.mine-page {
+  min-height: 100vh;
+  background: #fbf7f4;
+  padding-bottom: 48rpx;
+}
+
+.profile-panel {
+  min-height: 340rpx;
+  padding: 48rpx 32rpx 32rpx;
+  background: #dceeff;
+  box-sizing: border-box;
+}
+
+.profile-row {
+  display: grid;
+  grid-template-columns: 112rpx 1fr 64rpx;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.name,
+.account,
+.balance,
+.wallet-label {
+  display: block;
+}
+
+.name {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.account,
+.wallet-label {
+  color: #5c7185;
+  font-size: 22rpx;
+}
+
+.settings {
+  width: 64rpx;
+  height: 64rpx;
+  background: transparent;
+  color: #6c879d;
+  font-size: 36rpx;
+}
+
+.wallet {
+  width: 320rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32rpx;
+}
+
+.balance {
+  font-size: 42rpx;
+  font-weight: 800;
+}
+
+.wallet button {
+  width: 144rpx;
+  height: 56rpx;
+  border-radius: 28rpx;
+  background: #ff8a65;
+  color: #fff;
+  font-size: 24rpx;
+}
+
+.order-shortcuts {
+  height: 132rpx;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: -36rpx 32rpx 24rpx;
+  overflow: hidden;
+}
+
+.order-shortcuts button,
+.menu button {
+  background: #fff;
+  color: #555;
+  font-size: 24rpx;
+}
+
+.menu {
+  margin: 0 32rpx;
+  overflow: hidden;
+}
+
+.menu button {
+  width: 100%;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28rpx;
+  border-bottom: 1rpx solid #ededed;
+  text-align: left;
+}
+
+.menu button:last-child {
+  border-bottom: 0;
+}

@@ -1,0 +1,24 @@
+<view class="page orders-page">
+  <view class="tabs">
+    <button wx:for="{{tabs}}" wx:key="value" class="{{filter === item.value ? 'active' : ''}}" data-filter="{{item.value}}" bindtap="setFilter">{{item.label}}</button>
+  </view>
+
+  <view wx:if="{{visibleOrders.length}}" class="order-list">
+    <view wx:for="{{visibleOrders}}" wx:key="id" class="order-card card">
+      <view class="order-top">
+        <text>{{item.time}}</text>
+        <text>{{statusMap[item.status].label}}</text>
+      </view>
+      <text class="order-title">{{item.title}}</text>
+      <view class="order-bottom">
+        <text class="amount">￥{{item.amount}}</text>
+        <button class="{{statusMap[item.status].solid ? 'solid' : ''}}" data-id="{{item.id}}" bindtap="handleAction">{{statusMap[item.status].action}}</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <text>暂无相关订单</text>
+    <button class="primary" bindtap="goHome">去使用冰柜</button>
+  </view>
+</view>

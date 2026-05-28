@@ -1,0 +1,47 @@
+<view class="page home-page">
+  <view class="topbar">
+    <button class="icon-btn" bindtap="showMenu">☰</button>
+    <button class="avatar" bindtap="goMine"></button>
+  </view>
+
+  <view class="usage-card">
+    <view>
+      <text class="usage-title">您已开 06 号柜</text>
+      <text class="usage-sub">累计使用时间</text>
+    </view>
+    <view class="timer">00:39</view>
+  </view>
+
+  <view class="quick-grid">
+    <button class="quick-card" bindtap="goArea">
+      <text class="quick-icon">⏱</text>
+      <text>预约用柜</text>
+    </button>
+    <button class="quick-card" bindtap="faceOpen">
+      <text class="quick-icon">☺</text>
+      <text>刷脸开柜</text>
+    </button>
+    <button class="quick-card" bindtap="goMode">
+      <text class="quick-icon">▤</text>
+      <text>触控开柜</text>
+    </button>
+  </view>
+
+  <view class="freezer-panel">
+    <text class="panel-title">冰柜当前使用</text>
+    <text class="brand">SHERED FREEZE</text>
+    <view class="locker-grid">
+      <button
+        wx:for="{{lockers}}"
+        wx:key="id"
+        class="locker {{item.status}} {{selectedLocker === item.id ? 'selected' : ''}}"
+        data-id="{{item.id}}"
+        data-status="{{item.status}}"
+        bindtap="selectLocker"
+      >
+        <text>{{item.status === 'used' ? '▣' : item.status === 'disabled' ? '⊘' : '⌛'}}</text>
+        <text>{{item.id}}</text>
+      </button>
+    </view>
+  </view>
+</view>

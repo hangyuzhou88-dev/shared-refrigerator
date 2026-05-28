@@ -1,0 +1,98 @@
+.orders-page {
+  padding-top: 0;
+}
+
+.tabs {
+  height: 88rpx;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0 -32rpx 20rpx;
+  background: #fff;
+}
+
+.tabs button {
+  position: relative;
+  background: #fff;
+  color: #555;
+  font-size: 24rpx;
+}
+
+.tabs button.active {
+  color: #ff8a65;
+  font-weight: 700;
+}
+
+.tabs button.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 48rpx;
+  height: 4rpx;
+  border-radius: 4rpx;
+  background: #ff8a65;
+  transform: translateX(-50%);
+}
+
+.order-list {
+  display: grid;
+  gap: 24rpx;
+}
+
+.order-card {
+  min-height: 188rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.order-top,
+.order-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.order-top {
+  color: #999;
+  font-size: 20rpx;
+}
+
+.order-title {
+  display: block;
+  margin: 24rpx 0;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.amount {
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.order-bottom button {
+  min-width: 140rpx;
+  height: 56rpx;
+  border: 1rpx solid #ff8a65;
+  border-radius: 28rpx;
+  background: #fff;
+  color: #ff8a65;
+  font-size: 24rpx;
+}
+
+.order-bottom button.solid {
+  background: #ff8a65;
+  color: #fff;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 32rpx;
+  margin-top: 220rpx;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.empty .primary {
+  width: 260rpx;
+}

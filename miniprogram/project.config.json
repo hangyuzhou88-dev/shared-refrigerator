@@ -1,0 +1,17 @@
+{
+  "description": "校园共享冰柜小程序高保真原型",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.5",
+  "appid": "touristappid",
+  "projectname": "campus-shared-freezer",
+  "condition": {}
+}

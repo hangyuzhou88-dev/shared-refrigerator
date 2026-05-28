@@ -1,0 +1,35 @@
+<view class="page mode-page">
+  <button class="location-card card" bindtap="goArea">
+    <text class="pin">阳</text>
+    <text class="address">北京市海淀区 正佳路33号</text>
+    <text class="arrow">›</text>
+  </button>
+
+  <view class="mode-grid">
+    <button class="mode-card {{mode === 'store' ? 'selected' : ''}}" data-mode="store" bindtap="setMode">
+      <text class="mode-icon">📦</text>
+      <text>放入物品</text>
+    </button>
+    <button class="mode-card {{mode === 'take' ? 'selected' : ''}}" data-mode="take" bindtap="setMode">
+      <text class="mode-icon">🧊</text>
+      <text>取出物品</text>
+    </button>
+  </view>
+
+  <view wx:if="{{step === 1}}" class="input-stack">
+    <input class="input" value="{{phone}}" bindinput="onPhoneInput" placeholder="请输入手机号" type="number" />
+    <input class="input" value="{{pickupCode}}" bindinput="onCodeInput" placeholder="请输入取件码" />
+  </view>
+
+  <view wx:else class="setting-card card">
+    <text class="section-title">时间设置</text>
+    <view class="duration-grid">
+      <button wx:for="{{durations}}" wx:key="value" class="{{duration === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="selectDuration">{{item.label}}</button>
+    </view>
+    <input class="input" value="{{customDuration}}" bindinput="onCustomDuration" placeholder="请输入使用时长" type="number" />
+    <text class="section-title feature-title">功能</text>
+    <button class="odor {{odorEnabled ? 'active' : ''}}" bindtap="toggleOdor">一键除味</button>
+  </view>
+
+  <button class="primary fixed-button" bindtap="confirm">确定</button>
+</view>

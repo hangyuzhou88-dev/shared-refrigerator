@@ -1,0 +1,33 @@
+<view class="mine-page">
+  <view class="profile-panel">
+    <view class="profile-row">
+      <view class="avatar"></view>
+      <view>
+        <text class="name">用户名</text>
+        <text class="account">wx_pocelst_aaa</text>
+      </view>
+      <button class="settings" bindtap="settings">⚙</button>
+    </view>
+    <view class="wallet">
+      <view>
+        <text class="balance">{{balance}}</text>
+        <text class="wallet-label">钱包余额</text>
+      </view>
+      <button bindtap="goRecharge">充值</button>
+    </view>
+  </view>
+
+  <view class="order-shortcuts card">
+    <button data-filter="pending" bindtap="goOrders">待支付</button>
+    <button data-filter="active" bindtap="goOrders">进行中</button>
+    <button data-filter="done" bindtap="goOrders">已完成</button>
+    <button data-filter="service" bindtap="goOrders">售后</button>
+  </view>
+
+  <view class="menu card">
+    <button bindtap="faq">常见问题 <text>›</text></button>
+    <button bindtap="repair">设备报修 <text>›</text></button>
+    <button bindtap="notice">通知公告 <text>›</text></button>
+    <button bindtap="service">在线客服 <text>›</text></button>
+  </view>
+</view>

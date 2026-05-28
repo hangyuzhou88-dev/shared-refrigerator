@@ -1,0 +1,12 @@
+<view class="scan-page">
+  <view class="scan-box">
+    <view class="corner lt"></view>
+    <view class="corner rt"></view>
+    <view class="corner lb"></view>
+    <view class="corner rb"></view>
+    <view class="scan-line"></view>
+  </view>
+  <text class="tip">请扫描冰柜机身二维码</text>
+  <button class="ghost" bindtap="mockScan">模拟扫码成功</button>
+  <button class="ghost" bindtap="manualInput">手动输入编号</button>
+</view>

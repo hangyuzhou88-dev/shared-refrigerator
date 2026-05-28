@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>校园共享冰柜小程序原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <section class="phone" aria-label="校园共享冰柜高保真原型">
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="status-icons">5G 100%</span>
+        </div>
+
+        <section class="screen active" id="home">
+          <header class="home-head">
+            <button class="icon-btn" data-action="toast" data-toast="菜单功能将在正式版开放">☰</button>
+            <button class="avatar-dot" data-goto="mine" aria-label="进入我的"></button>
+          </header>
+
+          <article class="usage-card">
+            <div>
+              <strong>您已开 06 号柜</strong>
+              <span>累计使用时间</span>
+            </div>
+            <div class="timer-ring">00:39</div>
+          </article>
+
+          <div class="quick-grid">
+            <button class="quick-card" data-goto="area">
+              <span class="quick-icon">⏱</span>
+              <b>预约用柜</b>
+            </button>
+            <button class="quick-card" data-action="toast" data-toast="刷脸开柜为后续硬件能力，当前原型先保留入口">
+              <span class="quick-icon">☺</span>
+              <b>刷脸开柜</b>
+            </button>
+            <button class="quick-card" data-goto="mode1">
+              <span class="quick-icon">▤</span>
+              <b>触控开柜</b>
+            </button>
+          </div>
+
+          <section class="freezer-panel">
+            <h2>冰柜当前使用</h2>
+            <div class="brand-pill">SHERED FREEZE</div>
+            <div class="locker-grid home-lockers" id="homeLockers"></div>
+          </section>
+        </section>
+
+        <section class="screen" id="recharge">
+          <header class="nav"><button class="back" data-back>‹</button><h1>充值</h1><button class="text-next" id="rechargeNext">下一步</button></header>
+          <div class="form-list">
+            <label class="row-field"><span>余额</span><strong><em id="balanceText">0.00</em> 元</strong></label>
+            <label class="row-field"><span>充值金额</span><input id="amountInput" inputmode="decimal" placeholder="请输入充值金额" /></label>
+          </div>
+          <div class="amount-grid">
+            <button data-amount="5">5元</button>
+            <button data-amount="10">10元</button>
+            <button data-amount="20">20元</button>
+          </div>
+          <div class="mock-keyboard" aria-hidden="true">
+            <span>1</span><span>2</span><span>3</span>
+            <span>4</span><span>5</span><span>6</span>
+            <span>7</span><span>8</span><span>9</span>
+            <span>.</span><span>0</span><span class="confirm-key">确定</span>
+          </div>
+        </section>
+
+        <section class="screen scanner" id="scan">
+          <button class="scan-back" data-back>‹</button>
+          <div class="scan-box">
+            <i></i><i></i><i></i><i></i>
+            <span></span>
+          </div>
+          <p>请扫描冰柜机身二维码</p>
+          <button class="ghost-link" id="mockScan">模拟扫码成功</button>
+          <button class="ghost-link" data-action="modal" data-modal="manual">手动输入编号</button>
+        </section>
+
+        <section class="screen" id="mode1">
+          <header class="nav"><button class="back" data-back>‹</button><h1>选择模式</h1></header>
+          <button class="location-card" data-goto="area"><span>阳</span><b>北京市海淀区 正佳路33号</b><i>›</i></button>
+          <div class="mode-grid">
+            <button class="mode-card selected" data-mode="store"><span>📦</span><b>放入物品</b></button>
+            <button class="mode-card" data-mode="take"><span>🧊</span><b>取出物品</b></button>
+          </div>
+          <div class="input-stack">
+            <input id="phoneInput" placeholder="请输入手机号" inputmode="tel" />
+            <input id="codeInput" placeholder="请输入取件码" />
+          </div>
+          <button class="primary fixed-bottom" id="modeOneConfirm">确定</button>
+        </section>
+
+        <section class="screen" id="mode2">
+          <header class="nav"><button class="back" data-back>‹</button><h1>选择模式</h1></header>
+          <button class="location-card" data-goto="area"><span>阳</span><b>北京市海淀区 正佳路33号</b><i>›</i></button>
+          <div class="mode-grid">
+            <button class="mode-card selected"><span>📦</span><b>放入物品</b></button>
+            <button class="mode-card"><span>🧊</span><b>取出物品</b></button>
+          </div>
+          <section class="setting-card">
+            <h2>时间设置</h2>
+            <div class="duration-grid">
+              <button data-duration="4">4小时</button>
+              <button data-duration="8">8小时</button>
+              <button data-duration="12">12小时</button>
+              <button data-duration="24">24小时</button>
+            </div>
+            <input id="customDuration" placeholder="请输入使用时长" inputmode="numeric" />
+            <h2>功能</h2>
+            <button class="odor-btn" id="odorBtn">一键除味</button>
+          </section>
+          <button class="primary fixed-bottom" id="modeTwoConfirm">确定</button>
+        </section>
+
+        <section class="screen" id="area">
+          <header class="nav"><button class="back" data-back>‹</button><h1>冰柜区域选择</h1></header>
+          <section class="area-card">
+            <h2>冷鲜区当前空位：<b>5</b></h2>
+            <div class="locker-grid" id="freshGrid"></div>
+          </section>
+          <section class="area-card">
+            <h2>冷冻区当前空位：<b>1</b></h2>
+            <div class="locker-grid" id="frozenGrid"></div>
+          </section>
+          <div class="selected-dock">
+            <p id="selectedText">请选择可用柜门</p>
+            <button class="primary" id="areaConfirm">确定</button>
+          </div>
+        </section>
+
+        <section class="screen" id="mine">
+          <header class="mine-head">
+            <button class="profile" data-action="toast" data-toast="已登录演示账号">
+              <span></span>
+              <b>用户名</b>
+              <small>wx_pocelst_aaa</small>
+            </button>
+            <button class="settings" data-action="toast" data-toast="设置页将在正式版开放">⚙</button>
+            <div class="wallet">
+              <strong><em id="mineBalance">0.00</em></strong>
+              <small>钱包余额</small>
+              <button data-goto="recharge">充值</button>
+            </div>
+          </header>
+          <nav class="order-shortcuts">
+            <button data-goto="orders" data-tab="pending">待支付</button>
+            <button data-goto="orders" data-tab="active">进行中</button>
+            <button data-goto="orders" data-tab="done">已完成</button>
+            <button data-goto="orders" data-tab="service">售后</button>
+          </nav>
+          <div class="menu-list">
+            <button data-action="toast" data-toast="常见问题：扫码、开柜、计费、取件说明">常见问题 <span>›</span></button>
+            <button data-action="toast" data-toast="设备报修已提交入口，正式版可上传照片">设备报修 <span>›</span></button>
+            <button data-action="toast" data-toast="暂无新的通知公告">通知公告 <span>›</span></button>
+            <button data-action="toast" data-toast="正在接入在线客服">在线客服 <span>›</span></button>
+          </div>
+        </section>
+
+        <section class="screen" id="orders">
+          <header class="nav"><button class="back" data-back>‹</button><h1>我的订单</h1></header>
+          <nav class="tabs" id="orderTabs">
+            <button class="active" data-filter="all">全部</button>
+            <button data-filter="pending">待支付</button>
+            <button data-filter="active">进行中</button>
+            <button data-filter="done">已完成</button>
+            <button data-filter="service">售后</button>
+          </nav>
+          <div class="order-list" id="orderList"></div>
+        </section>
+
+        <nav class="tabbar">
+          <button data-goto="home" class="tab active">⌂<span>首页</span></button>
+          <button data-goto="scan" class="scan-tab">▣</button>
+          <button data-goto="mine" class="tab">☻<span>我的</span></button>
+        </nav>
+      </section>
+
+      <aside class="notes">
+        <h1>校园共享冰柜小程序</h1>
+        <p>可点击高保真原型。支持首页、充值、扫码、使用设置、区域选柜、我的、订单之间的跳转和基础状态交互。</p>
+        <ol>
+          <li>点首页中间扫码或“触控开柜”进入使用流程。</li>
+          <li>在区域页选择柜门，再确认进入设置。</li>
+          <li>充值页可模拟余额变化。</li>
+          <li>订单页 Tab、售后、结束使用都有演示反馈。</li>
+        </ol>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <div class="modal" id="modal">
+      <div class="modal-card">
+        <h2 id="modalTitle">提示</h2>
+        <p id="modalBody">内容</p>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
